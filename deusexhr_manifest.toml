@@ -1,0 +1,166 @@
+template_dir = "templates"
+
+[project]
+name = "deusexhr"
+sdk_version = "0.13.1"
+game_root = "input"
+
+[entrypoint]
+file_path = "input/default.xex"
+out_directory_path = "generated/default"
+
+# No setjmp/longjmp addresses: longjmp is linked (sub_824ADFF0, reached only from qhull's error exit),
+# but nothing in the executable stores r13 into a jump buffer, so there is no setjmp it could return to.
+
+[vector_math]
+vexptefp = "exact"
+
+# FMOD's file flags (file + 392). Its reading threads and its file thread change different bits of the
+# word with separate loads and stores, so one can bring back a bit the other has just cleared. Every
+# such store becomes an atomic change of the bits it meant to change (game_fixes.cpp).
+[[midasm_hook]]  # stream buffer: room for less than a package header counts as none (game_fixes.cpp)
+address = 0x8286B6C0
+name = "DeusexhrStreamRoom"
+registers = ["r10", "r30"]
+
+[[midasm_hook]]
+address = 0x821D6A28
+name = "DeusexhrFileFlags"
+registers = ["r11", "r10", "r25"]
+jump_address = 0x821D6A2C
+
+[[midasm_hook]]
+address = 0x821EDE70
+name = "DeusexhrFileFlags"
+registers = ["r11", "r9", "r3"]
+jump_address = 0x821EDE74
+
+[[midasm_hook]]
+address = 0x821EDEEC
+name = "DeusexhrFileFlags"
+registers = ["r5", "r3", "r31"]
+jump_address = 0x821EDEF0
+
+[[midasm_hook]]
+address = 0x821EE0E4
+name = "DeusexhrFileHalfFilled"
+registers = ["r31", "r11"]
+jump_address = 0x821EE0E8
+
+[[midasm_hook]]
+address = 0x821EE11C
+name = "DeusexhrFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x821EE120
+
+[[midasm_hook]]
+address = 0x821EE1A8
+name = "DeusexhrFileFlags"
+registers = ["r7", "r4", "r31"]
+jump_address = 0x821EE1AC
+
+[[midasm_hook]]
+address = 0x821EE41C
+name = "DeusexhrFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x821EE420
+
+[[midasm_hook]]
+address = 0x821EE444
+name = "DeusexhrFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x821EE448
+
+[[midasm_hook]]
+address = 0x821EE48C
+name = "DeusexhrFileFlags"
+registers = ["r10", "r9", "r31"]
+jump_address = 0x821EE490
+
+[[midasm_hook]]
+address = 0x821EE81C
+name = "DeusexhrFileFlags"
+registers = ["r9", "r8", "r31"]
+jump_address = 0x821EE820
+
+[[midasm_hook]]
+address = 0x821EF2D8
+name = "DeusexhrFileBusy"
+registers = ["r31"]
+jump_address = 0x821EF2DC
+
+[[midasm_hook]]
+address = 0x821EF490
+name = "DeusexhrFileHalfFilled"
+registers = ["r31", "r11"]
+jump_address = 0x821EF494
+
+[[midasm_hook]]
+address = 0x821EF4C8
+name = "DeusexhrFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x821EF4CC
+
+[[midasm_hook]]
+address = 0x821EF630
+name = "DeusexhrFileFlags"
+registers = ["r10", "r8", "r31"]
+jump_address = 0x821EF634
+
+[[midasm_hook]]
+address = 0x821EFC0C
+name = "DeusexhrFileFlags"
+registers = ["r10", "r8", "r11"]
+jump_address = 0x821EFC10
+
+[[midasm_hook]]
+address = 0x821F07E8
+name = "DeusexhrFileFlags"
+registers = ["r11", "r10", "r31"]
+jump_address = 0x821F07EC
+
+[[midasm_hook]]
+address = 0x822235C8
+name = "DeusexhrFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x822235CC
+
+[[midasm_hook]]
+address = 0x822235E8
+name = "DeusexhrFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x822235EC
+
+[[midasm_hook]]
+address = 0x82223720
+name = "DeusexhrFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x82223724
+
+[[midasm_hook]]
+address = 0x82223E50
+name = "DeusexhrFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x82223E54
+
+[[midasm_hook]]
+address = 0x82224158
+name = "DeusexhrFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x8222415C
+
+[[midasm_hook]]
+address = 0x8222AC80
+name = "DeusexhrFileFlags"
+registers = ["r10", "r9", "r11"]
+jump_address = 0x8222AC84
+
+# The section .shad (0x82C63600, size 0x215E4) is marked as code but holds compiled shaders. Five of
+# their strings and hashes decode as branches out of the image, which stops codegen. These entries
+# claim those words as parts of functions nobody calls.
+[functions]
+"0x82C63674" = { size = 0x8 }
+"0x82C63778" = { size = 0x8 }
+"0x82C63908" = { size = 0x8 }
+"0x82C63B94" = { size = 0x8 }
+"0x82C67540" = { size = 0x50 }

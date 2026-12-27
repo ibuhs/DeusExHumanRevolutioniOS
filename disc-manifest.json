@@ -1,0 +1,19 @@
+{
+  "title": "Deus Ex: Human Revolution",
+  "title_id": "535107FA",
+  "version": "0.0.0.23",
+  "discs": {
+    "1": {
+      "media_id": "7BBEB936",
+      "executables": {
+        "default.xex": "26e1be89ddc34dab668a8092b7448f783c31296d756122e6195d291f728cbeb5"
+      }
+    },
+    "2": {
+      "media_id": "7C4137BE",
+      "executables": {
+        "default.xex": "b84064037c49e3d1d5d4ea5d6cb39c300ae2891b40ba18b4a1df987d3196be37"
+      }
+    }
+  }
+}
