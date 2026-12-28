@@ -19,6 +19,7 @@ The game is also in [Xenith](https://github.com/ibuhs/Xenith), one app for all o
 
 ### Known issues
 
+- On the iPhone the game sometimes starts into play with a black screen. In scripted starts on an iPhone Duo, the first room was drawn in all 15 short runs and stayed black in one of three longer ones. The cause is not known; starting the game again has shown the picture.
 - Areas were opened by command, with a pistol and the starting equipment. No mission has been played from start to finish in testing.
 
 ## How it works
